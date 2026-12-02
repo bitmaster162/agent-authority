@@ -84,7 +84,7 @@ The Action does not require a token, secret, network request, deployment permiss
 
 ## CI and verification
 
-The reference contract workflow runs the standard-library tests and synthetic CLI example on Node 20, 22 and 24 for pull requests and pushes to main. No secret, package installation, deploy, release, or target-system permission is needed. The workflow does not assert live or security qualification.
+The reference contract workflow runs the standard-library tests and synthetic CLI example on Node 20, 22 and 24 for pull requests and pushes to main. No secret, package installation, deploy, release, or target-system permission is needed. A separate runner smoke job invokes the repository Action directly with synthetic report-only, strict and invalid-schema cases; it checks actual step outcomes and outputs. Expected negative cases must fail. The workflow does not assert live or security qualification.
 
 ## Files
 
