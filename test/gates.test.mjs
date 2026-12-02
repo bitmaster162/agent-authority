@@ -36,3 +36,21 @@ test('missing or invalid answers fail closed', () => {
   delete broken.answers.freshness;
   assert.throws(() => evaluateAnswers(broken, spec), /Invalid or missing answer for freshness/);
 });
+
+test('the evaluator rejects absent or wrong schema', () => {
+  for (const schema of [undefined, 'other.schema.v1']) {
+    const broken = structuredClone(sample);
+    broken.schema = schema;
+    assert.throws(() => evaluateAnswers(broken, spec), /Invalid or missing schema/);
+  }
+});
+
+test('the evaluator rejects malformed and extra answer fields', () => {
+  for (const answers of [null, [], 'YES']) {
+    const broken = {...sample, answers};
+    assert.throws(() => evaluateAnswers(broken, spec), /answers must be an object/);
+  }
+  const broken = structuredClone(sample);
+  broken.answers.extra_gate = 'YES';
+  assert.throws(() => evaluateAnswers(broken, spec), /Unknown gate answer/);
+});

@@ -3,7 +3,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evaluateAnswers } from './evaluate.mjs';
 
-const EXPECTED_SCHEMA = 'bitevo.agent-authority.answers.v1';
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 function requireInput(env, name) {
@@ -88,9 +87,6 @@ export function runAction(env = process.env) {
   const resolvedInput = resolveBoundInput(workspace, answersPath);
 
   const document = JSON.parse(fs.readFileSync(resolvedInput, 'utf8'));
-  if (document?.schema !== EXPECTED_SCHEMA) {
-    throw new Error(`Invalid or missing schema; expected ${EXPECTED_SCHEMA}`);
-  }
 
   const result = evaluateAnswers(document);
   const unresolvedIds = result.unresolved_gates.map((item) => item.id).join(',');
