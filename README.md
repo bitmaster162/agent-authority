@@ -48,14 +48,14 @@ Written scope and Rules of Engagement remain separate from this public reference
 
 ## Local use
 
-Requires a current Node.js runtime. The package has no third-party runtime dependencies.
+Requires Node.js 20 or later (Node 22 or 24 recommended for local use). The package has no third-party runtime dependencies. Clone or download this repository and run the commands from its root; no dependency installation is required.
 
 ```sh
 npm test
 npm run check:sample
 ```
 
-The sample command reads `examples/synthetic-workflow.json` and prints a local JSON decision-gap record to stdout.
+The sample command reads `examples/synthetic-workflow.json` and prints a local JSON decision-gap record to stdout. The synthetic example has three YES answers and four unresolved gates. Both entry points require the exact answers schema and seven known gate IDs; missing, extra or invalid answers fail closed. CLI exit 0 means a valid report was generated (not certification); exit 2 means invalid input.
 
 
 ## GitHub Action: `bitevo-precheck`
@@ -82,6 +82,10 @@ steps:
 
 The Action does not require a token, secret, network request, deployment permission or write permission. A zero unresolved count is not a security certification and does not grant testing authorization.
 
+## CI and verification
+
+The reference contract workflow runs the standard-library tests and synthetic CLI example on Node 20, 22 and 24 for pull requests and pushes to main. No secret, package installation, deploy, release, or target-system permission is needed. A separate runner smoke job invokes the repository Action directly with synthetic report-only, strict and invalid-schema cases; it checks actual step outcomes and outputs. Expected negative cases must fail. The workflow does not assert live or security qualification.
+
 ## Files
 
 - `spec/gates.json` — seven source-bound gates and their questions/rationales.
@@ -91,6 +95,7 @@ The Action does not require a token, secret, network request, deployment permiss
 - `src/action.mjs` — workspace-bound GitHub Action wrapper.
 - `test/gates.test.mjs` — regression tests for gate count, boundaries and fail-closed input handling.
 - `test/action.test.mjs` — regression tests for Action outputs, strict/report-only modes and workspace binding.
+- `test/cli.test.mjs` - CLI exit code and shared schema regression tests.
 - `PROVENANCE.md` — source binding for this package.
 
 ## Publication boundary
